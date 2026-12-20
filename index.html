@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>K-map Studio</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav><b>▰ &nbsp; Digital logic</b> <span>OFFLINE TOOL</span></nav>
+        <h1>K-map Studio</h1>
+        <p>
+          Turn a four-variable Karnaugh map into a minimum sum of products.
+          Toggle cells and inspect the groups behind the answer.
+        </p>
+      </div>
+    </header>
+    <main>
+      <form>
+        <h2>Inputs</h2>
+        <label class="wide"
+          >Minterms (0–15 or dash)<textarea
+            rows="3"
+            name="ones"
+            required
+            maxlength="120000"
+            spellcheck="false"
+          >
+0, 2, 8, 10</textarea></label
+        ><label class="wide"
+          >Don't cares (or dash)<textarea
+            rows="3"
+            name="free"
+            required
+            maxlength="120000"
+            spellcheck="false"
+          >
+-</textarea>
+        </label>
+        <div class="row">
+          <button type="reset">Reset example</button
+          ><button class="primary" type="submit">Update</button>
+        </div>
+      </form>
+      <article>
+        <section>
+          <div class="row">
+            <h2>Results</h2>
+            <div>
+              <button id="download" hidden>Save</button>
+              <button id="print">Print</button>
+            </div>
+          </div>
+          <div id="warning" role="alert"></div>
+          <div id="view" aria-live="polite"></div>
+        </section>
+        <section>
+          <h2>Try this</h2>
+          Start with 0, 2, 8 and 10. All four corners wrap into a single group,
+          B′D′. Tap a cell to cycle through 0, 1 and X.
+          <details>
+            <summary>Method and limits</summary>
+            <p>
+              A is the most significant bit. The solver enumerates all 81
+              possible four-variable cubes, rejects those containing zeroes and
+              removes dominated groups. A memoized exact cover minimizes term
+              count, then literal count. X cells can help a group but never need
+              covering.
+            </p>
+          </details>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
